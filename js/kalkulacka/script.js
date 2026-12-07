@@ -1,16 +1,66 @@
 let box = document.getElementById('cisla-box');
+let displej = document.getElementById('displej');
 
-let nazevTlacitka = ['%', 'CE', 'C', '<-', '1/x', 'x^2', '√x', '/', '7', '8', '9', '*', '4', '5', '6', '-', '1', '2', '3', '+','+/-', '0', ',', '=' ]
+let nazevTlacitka = ['%', 'CE', 'C', '<-', '1/x', 'x^2', '√x', '/', '7', '8', '9', '*', '4', '5', '6', '-', '1', '2', '3', '+', '+/-', '0', ',', '='];
+let nazevFunkce  = ['procento', 'ce', 'c', 'zpet', 'prevrat', 'mocnina', 'odmocnina', 'deleno', '7', '8', '9', 'krat', '4', '5', '6', 'minus', '1', '2', '3', 'plus', 'negace', '0', 'carka', 'rovnase'];
+
+let aktualniVystup = "0";
+let prvniCislo = null;
+let operace = null;
 
 
-for (let i = 1; i <= 24; i++) {
+
+for (let i = 0; i < nazevTlacitka.length; i++) {
     let btn = document.createElement('button');
-    btn.textContent = nazevTlacitka[i-1];
-    btn.id = nazevTlacitka[i-1] 
+    let text = nazevTlacitka[i];
+    let funkce = nazevFunkce[i];
+
+    btn.textContent = text;
+    btn.id = funkce;
+
+    // Přidání reakce na kliknutí
+    btn.addEventListener('click', function() {
+        zpracujKlik(funkce, text);
+    });
+
     box.appendChild(btn); 
 
-    
-    if (i > 0 && i % 4 === 0) {
+   
+
+    if ((i + 1) % 4 === 0) {
         let breakTag = document.createElement('br');
-        box.appendChild(breakTag);}
+        box.appendChild(breakTag);
+    }
+}
+
+
+function zpracujKlik(funkce, hodnota) {
+
+    if (!isNaN(hodnota) || hodnota === ',') {
+        if (hodnota === ',') hodnota = '.'; 
+        
+        if (aktualniVystup === "0" && hodnota !== '.') {
+            aktualniVystup = hodnota;
+        } else {
+            aktualniVystup += hodnota;
+        }
+        displej.value = aktualniVystup;
+    }
+    
+    else if (funkce === 'c' || funkce === 'ce') {
+        aktualniVystup = "0";
+        prvniCislo = null;
+        operace = null;
+        displej.value = "0";
+    }
+
+
+    else if (funkce === 'plus' || funkce === 'minus' || funkce === 'krat' || funkce === 'deleno') {
+        prvniCislo = parseFloat(aktualniVystup);
+        operace = funkce;
+        aktualniVystup = "0";
+    }
+
+
+    
 }
