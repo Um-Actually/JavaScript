@@ -62,5 +62,22 @@ function zpracujKlik(funkce, hodnota) {
     }
 
 
-    
+    else if (funkce === 'rovnase') {
+        if (operace !== null && prvniCislo !== null) {
+            let druheCislo = parseFloat(aktualniVystup);
+            let vysledek = 0;
+
+            if (operace === 'plus') vysledek = prvniCislo + druheCislo;
+            if (operace === 'minus') vysledek = prvniCislo - druheCislo;
+            if (operace === 'krat') vysledek = prvniCislo * druheCislo;
+            if (operace === 'deleno') {
+                vysledek = druheCislo !== 0 ? prvniCislo / druheCislo : "Chyba";
+            }
+
+            displej.value = vysledek;
+            aktualniVystup = vysledek.toString();
+            operace = null;
+            prvniCislo = null;
+        }
+    }
 }
