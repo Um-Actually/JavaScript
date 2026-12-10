@@ -26,12 +26,6 @@ app.post('/subscribe', (req, res) => {
         db.set('maily', adresy); 
         db.sync(); 
     }
-    else {
-        adresy = adresy.filter((adresa) => adresa !== nova_adresa);
-        db.set('maily', adresy);
-        db.sync();
-
-    }
 
     res.json(adresy);
 });

@@ -19,7 +19,7 @@ function poslatAdresu(cesta) {
     })
         .then(response => {
             if (!response.ok) {
-                throw new Error('Požadavek se nepodařilo dokončit.');
+                throw new Error(`Server odpověděl stavem ${response.status}`);
             }
             return response.json();
         })
@@ -32,7 +32,7 @@ function poslatAdresu(cesta) {
             });
             vysledky.replaceChildren(seznam);
         })
-        .catch(chyba => {
-            vysledky.textContent = chyba.message;
+        .catch(error => {
+            vysledky.textContent = error.message;
         });
 }
