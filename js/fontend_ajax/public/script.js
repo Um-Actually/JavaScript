@@ -1,25 +1,38 @@
-function klik() {
-    let adresa = document.getElementById('mail').value;
+function subscribe() {
+    poslatAdresu('/subscribe');
+}
 
-    fetch('/subscribe', { 
-        method: 'POST', 
+function unsubscribe() {
+    poslatAdresu('/unsubscribe');
+}
+
+function poslatAdresu(cesta) {
+    const adresa = document.getElementById('mail').value;
+    const vysledky = document.getElementById('vysledky');
+
+    fetch(cesta, {
+        method: 'POST',
         headers: {
-            
             'Content-Type': 'application/json'
         },
-     
-        body: JSON.stringify({ adresa,})
+        body: JSON.stringify({ adresa })
     })
-   
-    .then(response => response.json()) 
-   
-    .then(data => {
-      
-        let kod = '<ul>';
-        for (let i = 0; i < data.length; i++) {
-            kod += `<li>${data[i]}</li>`;
-        }
-        kod += '</ul>';
-        document.getElementById('vysledky').innerHTML = kod;
-    });
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Požadavek se nepodařilo dokončit.');
+            }
+            return response.json();
+        })
+        .then(adresy => {
+            const seznam = document.createElement('ul');
+            adresy.forEach(adresa => {
+                const polozka = document.createElement('li');
+                polozka.textContent = adresa;
+                seznam.appendChild(polozka);
+            });
+            vysledky.replaceChildren(seznam);
+        })
+        .catch(chyba => {
+            vysledky.textContent = chyba.message;
+        });
 }
