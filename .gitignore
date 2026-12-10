@@ -143,3 +143,6 @@ vite.config.ts.timestamp-*
 .vite/
 
 data/*.json
+
+
+js/fontend_ajax/data*.json
