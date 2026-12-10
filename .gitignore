@@ -145,4 +145,4 @@ vite.config.ts.timestamp-*
 data/*.json
 
 
-js/fontend_ajax/data*.json
+js/fontend_ajax/data/maily.json
